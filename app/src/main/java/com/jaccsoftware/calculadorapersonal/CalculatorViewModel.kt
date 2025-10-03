@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.State
 import androidx.compose.runtime.MutableState
+import java.util.Locale
 
 class CalculatorViewModel : ViewModel() {
     private val _state = mutableStateOf(CalculatorState())
@@ -102,7 +103,7 @@ class CalculatorViewModel : ViewModel() {
             val formattedResult = if (result % 1.0 == 0.0) {
                 result.toInt().toString()
             } else {
-                "%.2f".format(result)
+                String.format(Locale.US, "%.2f", result)
             }
 
             val historyItem = HistoryItem(
@@ -168,7 +169,7 @@ class CalculatorViewModel : ViewModel() {
             val formattedResult = if (result % 1.0 == 0.0) {
                 result.toInt().toString()
             } else {
-                "%.2f".format(result)
+                String.format(Locale.US, "%.2f", result)
             }
 
             val historyItem = HistoryItem(
@@ -288,7 +289,7 @@ class CalculatorViewModel : ViewModel() {
         val formattedResult = if (runningResult % 1.0 == 0.0) {
             runningResult.toInt().toString()
         } else {
-            "%.2f".format(runningResult)
+            String.format(Locale.US, "%.2f", runningResult)
         }
 
         // Agregamos el item editado con el nuevo resultado
@@ -317,7 +318,7 @@ class CalculatorViewModel : ViewModel() {
             val newResult = if (runningResult % 1.0 == 0.0) {
                 runningResult.toInt().toString()
             } else {
-                "%.2f".format(runningResult)
+                String.format(Locale.US, "%.2f", runningResult)
             }
 
             newHistory.add(currentItem.copy(result = newResult))
